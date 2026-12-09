@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import TYPE_CHECKING
 import re
 
@@ -82,10 +83,26 @@ class Importer(ImporterPlugin):
             default=None,
             help="Optional remapState string that is used to select memoryRemap regions that are tagged under a specific remap state."
         )
+        arg_group.add_argument(
+            "--remap-state-for",
+            metavar=("FILE", "STATE"),
+            nargs=2,
+            action="append",
+            default=[],
+            help="Override --remap-state for one IP-XACT input file. May be repeated."
+        )
 
     def do_import(self, rdlc: 'RDLCompiler', options: 'argparse.Namespace', path: str) -> None:
+        remap_state = options.remap_state
+        if options.remap_state_for:
+            input_path = Path(path).resolve()
+            for filename, state in reversed(options.remap_state_for):
+                if Path(filename).resolve() == input_path:
+                    remap_state = state
+                    break
+
         i = IPXACTImporter(rdlc)
         i.import_file(
             path,
-            remap_state=options.remap_state
+            remap_state=remap_state
         )
