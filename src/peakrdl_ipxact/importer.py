@@ -121,7 +121,8 @@ class IPXACTImporter(RDLImporter):
 
         memoryRemaps = memoryMap.findall(self.ns+"memoryRemap")
         for memoryRemap in memoryRemaps:
-            this_remapState = memoryRemap.get(self.ns+"state")
+            # The state attribute is qualified in IEEE 1685-2009, but not in 2014.
+            this_remapState = memoryRemap.get(self.ns+"state") or memoryRemap.get("state")
             if this_remapState is None:
                 continue
             self.remap_states_seen.add(this_remapState)

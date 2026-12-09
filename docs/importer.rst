@@ -131,6 +131,19 @@ Since SystemRDL is designed to only capture a monolithic snapshot of an address
 space, it may be necessary to provide a ``remap_state`` parameter to the importer
 in order to show otherwise hidden <addressBlock> elements.
 
+On the command line, ``--remap-state STATE`` selects a default state for all
+IP-XACT inputs. Use ``--remap-state-for FILE STATE`` to override it for an
+individual input. For example, the following command selects ``boot`` for
+``a.xml``, ``debug`` for ``b.xml``, and ``normal`` for ``c.xml``:
+
+.. code-block:: console
+
+    $ peakrdl dump a.xml b.xml c.xml top.rdl --remap-state normal \
+        --remap-state-for a.xml boot --remap-state-for b.xml debug
+
+Paths can be absolute or relative to the working directory. If a file is
+specified more than once, its last override wins.
+
 
 API
 ---
